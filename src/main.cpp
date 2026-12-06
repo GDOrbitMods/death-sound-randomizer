@@ -8,14 +8,12 @@ using namespace geode::prelude;
 // Creates the sounds folder automatically when the mod loads
 $on_mod(Loaded) {
     auto soundsDir = Mod::get()->getSaveDir() / "sounds";
-    if (!std::filesystem::exists(soundsDir)) {
-        std::filesystem::create_directories(soundsDir);
-    }
+    (void)file::createDirectoryAll(soundsDir);
 }
 
 // Mutes the default Geometry Dash explosion sound
 class $modify(FMODAudioEngine) {
-    int playEffect(gd::string path, float speed, float unknown, float volume) {
+    int playEffect(ZStringView path, float speed, float unknown, float volume) {
         if (path == "explode_11.ogg") {
             return 0;
         }
@@ -32,13 +30,13 @@ class $modify(PlayerObject) {
         if (noEffects) return;
 
         auto soundsDir = Mod::get()->getSaveDir() / "sounds";
-        std::vector<std::filesystem::path> audioFiles;
+        std::vector<std::string> audioFiles;
 
-        if (std::filesystem::exists(soundsDir)) {
-            for (const auto& entry : std::filesystem::directory_iterator(soundsDir)) {
-                auto ext = entry.path().extension().string();
+        if (auto res = file::readDirectory(soundsDir)) {
+            for (const auto& entry : *res) {
+                auto ext = entry.extension().string();
                 if (ext == ".mp3" || ext == ".wav" || ext == ".ogg") {
-                    audioFiles.push_back(entry.path());
+                    audioFiles.push_back(entry.string());
                 }
             }
         }
@@ -48,7 +46,8 @@ class $modify(PlayerObject) {
             std::uniform_int_distribution<size_t> dist(0, audioFiles.size() - 1);
             auto chosen = audioFiles[dist(rng)];
 
-            FMODAudioEngine::sharedEngine()->playEffect(chosen.string());
+            FMODAudioEngine::sharedEngine()->playEffect(chosen);
         }
     }
 };
+
