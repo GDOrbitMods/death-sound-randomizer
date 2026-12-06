@@ -8,7 +8,7 @@
 	},
 	"id": "orbital.death-sound-randomizer",
 	"name": "Death Sound Randomizer",
-	"version": "v1.0.0",
+	"version": "v1.0.1",
 	"developer": "Orbital",
 	"description": "Plays a random custom sound effect every time you crash.",
 	"links": {
