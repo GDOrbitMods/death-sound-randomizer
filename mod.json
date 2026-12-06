@@ -1,0 +1,23 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "orbital.death-sound-randomizer",
+	"name": "Death Sound Randomizer",
+	"version": "v1.0.0",
+	"developer": "Orbital",
+	"description": "Plays a random custom sound effect every time you crash.",
+	"links": {
+		"homepage": "https://gdorbitmods.github.io/death-sound-randomizer-home",
+		"source": "https://github.com/GDOrbitMods/death-sound-randomizer"
+	},
+	"issues": {
+		"info": "Found a bug or have a feature idea? Open an issue on GitHub!",
+		"url": "https://github.com/GDOrbitMods/death-sound-randomizer-reportsv2"
+	},
+	"tags": ["customization", "enhancement", "offline", "funny"]
+}
