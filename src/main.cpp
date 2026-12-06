@@ -5,16 +5,22 @@
 
 using namespace geode::prelude;
 
-// Creates the sounds folder automatically when the mod loads
+// Creates the sounds folder and hooks the "Open Folder" settings button
 $on_mod(Loaded) {
     auto soundsDir = Mod::get()->getSaveDir() / "sounds";
     (void)file::createDirectoryAll(soundsDir);
+
+    listenForSettingChanges<std::monostate>("open-folder", [soundsDir](std::monostate) {
+        file::openFolder(soundsDir);
+    });
 }
 
-// Mutes the default Geometry Dash explosion sound
+// Mutes the default Geometry Dash explosion sound if enabled in settings
 class $modify(FMODAudioEngine) {
     int playEffect(ZStringView path, float speed, float unknown, float volume) {
-        if (path == "explode_11.ogg") {
+        if (Mod::get()->getSettingValue<bool>("enabled") &&
+            Mod::get()->getSettingValue<bool>("mute-default") &&
+            path == "explode_11.ogg") {
             return 0;
         }
         return FMODAudioEngine::playEffect(path, speed, unknown, volume);
@@ -26,7 +32,7 @@ class $modify(PlayerObject) {
     void playerDestroyed(bool noEffects) {
         PlayerObject::playerDestroyed(noEffects);
 
-        // Prevents playing two sounds at once in dual mode
+        if (!Mod::get()->getSettingValue<bool>("enabled")) return;
         if (noEffects) return;
 
         auto soundsDir = Mod::get()->getSaveDir() / "sounds";
