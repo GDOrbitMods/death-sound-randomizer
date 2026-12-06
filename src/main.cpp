@@ -10,9 +10,9 @@ $on_mod(Loaded) {
     auto soundsDir = Mod::get()->getSaveDir() / "sounds";
     (void)file::createDirectoryAll(soundsDir);
 
-    listenForSettingChanges<std::monostate>("open-folder", [soundsDir](std::monostate) {
+    SettingChangedEventV3(Mod::get(), "open-folder").listen([soundsDir](std::shared_ptr<SettingV3>) {
         file::openFolder(soundsDir);
-    });
+    }).leak();
 }
 
 // Mutes the default Geometry Dash explosion sound if enabled in settings
@@ -56,4 +56,5 @@ class $modify(PlayerObject) {
         }
     }
 };
+
 
