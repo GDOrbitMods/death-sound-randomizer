@@ -34,7 +34,7 @@ class $modify(PlayerObject) {
 
         if (auto res = file::readDirectory(soundsDir)) {
             for (const auto& entry : *res) {
-                auto ext = entry.extension().string();
+                auto ext = entry.extension();
                 if (ext == ".mp3" || ext == ".wav" || ext == ".ogg") {
                     audioFiles.push_back(entry.string());
                 }
