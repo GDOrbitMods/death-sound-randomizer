@@ -19,5 +19,25 @@
 		"info": "Found a bug or have a feature idea? Open an issue on GitHub!",
 		"url": "https://github.com/GDOrbitMods/death-sound-randomizer-reportsv2"
 	},
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Enable Mod",
+			"description": "Play a random custom sound when you crash.",
+			"default": true
+		},
+		"mute-default": {
+			"type": "bool",
+			"name": "Mute Default Explosion",
+			"description": "Silence the vanilla Geometry Dash death explosion sound.",
+			"default": true
+		},
+		"open-folder": {
+			"type": "button",
+			"name": "Sounds Folder",
+			"text": "Open Folder",
+			"description": "Opens the folder where you drop your custom .mp3, .wav, and .ogg files."
+		}
+	},
 	"tags": ["customization", "enhancement", "offline", "funny"]
 }
