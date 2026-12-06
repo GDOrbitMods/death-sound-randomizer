@@ -3,13 +3,15 @@ name: Build Geode Mod
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  release:
+    types: [ published ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -22,3 +24,9 @@ jobs:
         with:
           name: orbital.death-sound-randomizer
           path: ${{ steps.build.outputs.build-output }}
+
+      - name: Attach .geode to GitHub Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.build.outputs.build-output }}
